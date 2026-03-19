@@ -1,0 +1,8 @@
+﻿fastapi
+uvicorn[standard]
+python-dotenv
+groq
+faiss-cpu
+sentence-transformers
+numpy
+pydantic

@@ -1,0 +1,9 @@
+.env
+.env.local
+node_modules/
+.next/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.log
+tsconfig.tsbuildinfo

@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;800&family=Noto+Serif+JP:wght@300;400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: transparent;
+  color: #F5F5F0;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #8B0000; border-radius: 2px; }
+
+/* ── Selection ── */
+::selection {
+  background: rgba(139, 0, 0, 0.35);
+  color: #F5F5F0;
+}
+
+/* ── Utility classes not covered by Tailwind config ── */
+.text-shadow-crimson   { text-shadow: 0 0 80px rgba(139, 0, 0, 0.3); }
+.text-shadow-crimson-l { text-shadow: 0 0 80px rgba(139, 0, 0, 0.5); }
+.preserve-3d          { transform-style: preserve-3d; }
+
+/* ── Screen-reader only ── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Subtle idle rim-glow for Digital Sensei closed button */
+.sensei-rim-glow {
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1px solid rgba(139, 0, 0, 0.62);
+  box-shadow: 0 0 8px rgba(139, 0, 0, 0.32);
+  animation: senseiRimPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes senseiRimPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.985);
+    box-shadow: 0 0 7px rgba(139, 0, 0, 0.28), 0 0 13px rgba(139, 0, 0, 0.12);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.01);
+    box-shadow: 0 0 11px rgba(139, 0, 0, 0.38), 0 0 18px rgba(139, 0, 0, 0.18);
+  }
+}
+
+/* Ink-bleed reveal for skill text */
+.ink-bleed-reveal {
+  display: inline-block;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translateY(1px);
+  transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, transform 0.4s ease;
+}
+.ink-bleed-reveal.is-revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translateY(0);
+}
+
+/* Periodic katana-glance streak for navbar links */
+.nav-katana-glance {
+  position: relative;
+  overflow: hidden;
+}
+.nav-katana-glance::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -120%;
+  width: 60%;
+  height: 1px;
+  transform: translateY(-50%) rotate(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(245, 245, 240, 0.95), rgba(139, 0, 0, 0.6), transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: katanaGlance 4.8s ease-in-out infinite;
+}
+@keyframes katanaGlance {
+  0%, 80% { left: -120%; opacity: 0; }
+  84% { opacity: 0.95; }
+  100% { left: 180%; opacity: 0; }
+}
+
+/* Hannya mask interaction echo */
+.mask-echo-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 1px solid rgba(204, 0, 0, 0.58);
+  box-shadow: 0 0 8px rgba(139, 0, 0, 0.35);
+  pointer-events: none;
+  animation: maskEchoPulse 0.9s ease-out forwards;
+}
+.mask-echo-ring-delay {
+  animation-delay: 0.12s;
+}
+@keyframes maskEchoPulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
